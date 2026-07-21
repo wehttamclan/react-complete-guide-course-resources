@@ -63,10 +63,26 @@ function App() {
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButton isActive={true} onSelect={() => handleSelect(examples.components)}>Components</TabButton>
-            <TabButton isActive={false} onSelect={() => handleSelect(examples.jsx)}>JSX</TabButton>
-            <TabButton isActive={false} onSelect={() => handleSelect(examples.props)}>Props</TabButton>
-            <TabButton isActive={false} onSelect={() => handleSelect(examples.state)}>State</TabButton>
+            <TabButton
+              isActive={activeTab === examples.components} onSelect={() => handleSelect(examples.components)}
+            >
+              Components
+            </TabButton>
+            <TabButton
+              isActive={activeTab === examples.jsx} onSelect={() => handleSelect(examples.jsx)}
+            >
+              JSX
+            </TabButton>
+            <TabButton
+              isActive={activeTab === examples.props} onSelect={() => handleSelect(examples.props)}
+            >
+              Props
+            </TabButton>
+            <TabButton
+              isActive={activeTab === examples.state} onSelect={() => handleSelect(examples.state)}
+            >
+              State
+            </TabButton>
           </menu>
           {tabContent}
         </section>
