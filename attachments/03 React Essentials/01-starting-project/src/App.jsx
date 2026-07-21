@@ -51,38 +51,22 @@ function App() {
         <section id="core-concepts">
           <ul>
             {coreConcepts.map((concept) => (
-              <CoreConcept
-                key={concept.id}
-                image={concept.image}
-                title={concept.title}
-                description={concept.description}
-              />
+              <CoreConcept key={concept.title} {...concept} />
             ))}
           </ul>
         </section>
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButton
-              isActive={activeTab === examples.components} onSelect={() => handleSelect(examples.components)}
-            >
-              Components
-            </TabButton>
-            <TabButton
-              isActive={activeTab === examples.jsx} onSelect={() => handleSelect(examples.jsx)}
-            >
-              JSX
-            </TabButton>
-            <TabButton
-              isActive={activeTab === examples.props} onSelect={() => handleSelect(examples.props)}
-            >
-              Props
-            </TabButton>
-            <TabButton
-              isActive={activeTab === examples.state} onSelect={() => handleSelect(examples.state)}
-            >
-              State
-            </TabButton>
+            {Object.values(examples).map((example) => (
+              <TabButton
+                key={example.id}
+                isActive={activeTab === example}
+                onSelect={() => handleSelect(example)}
+              >
+                {example.title}
+              </TabButton>
+            ))}
           </menu>
           {tabContent}
         </section>
