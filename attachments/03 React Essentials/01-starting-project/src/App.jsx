@@ -11,6 +11,25 @@ function App() {
   // Only call Hooks from the top level (not inside an if statement, for example).
   const [activeTab, setActiveTab] = useState();
 
+  let tabContent = <p>Please select a tab.</p>
+
+  if (activeTab) {
+    tabContent = (
+      // use an empty fragment here because we need to return multiple elements and a single parent element
+      <>
+        <div id="tab-content">
+          <h3>{activeTab.title}</h3>
+          <p>{activeTab.description}</p>
+          <pre>
+            <code>
+              {activeTab.code}
+            </code>
+          </pre>
+        </div>
+      </>
+    );
+  }
+
   function handleSelect(tabObject) {
     if (tabObject) {
       console.log(`${tabObject.title} clicked`);
@@ -49,20 +68,7 @@ function App() {
             <TabButton isActive={false} onSelect={() => handleSelect(examples.props)}>Props</TabButton>
             <TabButton isActive={false} onSelect={() => handleSelect(examples.state)}>State</TabButton>
           </menu>
-          {activeTab && (
-            // use an empty fragment here because we need to return multiple elements and a single parent element
-            <>
-              <div id="tab-content">
-                <h3>{activeTab.title}</h3>
-                <p>{activeTab.description}</p>
-                <pre>
-                  <code>
-                    {activeTab.code}
-                  </code>
-                </pre>
-              </div>
-            </>
-          )}
+          {tabContent}
         </section>
       </main>
     </div>
