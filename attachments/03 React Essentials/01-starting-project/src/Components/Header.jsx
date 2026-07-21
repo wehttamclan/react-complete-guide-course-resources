@@ -1,5 +1,5 @@
-import reactCoreConcepts from '../assets/react-core-concepts.png'
-
+import reactCoreConcepts from '../assets/react-core-concepts.png';
+import './Header.css';
 
 const conceptDescriptions = ['One', 'Two', 'Three'];
 
