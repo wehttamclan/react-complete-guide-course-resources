@@ -1,16 +1,29 @@
-import { coreConcepts } from './data.js';
+import { useState } from 'react';
+
+import { coreConcepts, examples } from './data.js';
 import Header from './Components/Header.jsx'
 import CoreConcept from './Components/CoreConcept.jsx';
 import TabButton from './Components/TabButton.jsx';
 
 
 function App() {
-  function handleSelect(tabName) {
-    // change the if to a ternary operator
-    tabName
-      ? console.log(`${tabName} clicked`)
-      : console.log('Tab clicked');
+  // Only call Hooks from inside React component functions.
+  // Only call Hooks from the top level (not inside an if statement, for example).
+  const [activeTab, setActiveTab] = useState();
+
+  function handleSelect(tabObject) {
+    if (tabObject) {
+      console.log(`${tabObject.title} clicked`);
+      setActiveTab(tabObject);
+    } else {
+      console.log('Tab clicked');
+    }
+
+
+    console.log(activeTab); // This runs before the state is updated and App is re-rendered.
   }
+
+
 
   return (
     <div>
@@ -31,11 +44,25 @@ function App() {
         <section id="examples">
           <h2>Examples</h2>
           <menu>
-            <TabButton isActive={true} onSelect={() => handleSelect('Components')}>Components</TabButton>
-            <TabButton isActive={false} onSelect={() => handleSelect('JSX')}>JSX</TabButton>
-            <TabButton isActive={false} onSelect={() => handleSelect('Props')}>Props</TabButton>
-            <TabButton isActive={false} onSelect={() => handleSelect('State')}>State</TabButton>
+            <TabButton isActive={true} onSelect={() => handleSelect(examples.components)}>Components</TabButton>
+            <TabButton isActive={false} onSelect={() => handleSelect(examples.jsx)}>JSX</TabButton>
+            <TabButton isActive={false} onSelect={() => handleSelect(examples.props)}>Props</TabButton>
+            <TabButton isActive={false} onSelect={() => handleSelect(examples.state)}>State</TabButton>
           </menu>
+          {activeTab && (
+            // use an empty fragment here because we need to return multiple elements and a single parent element
+            <>
+              <div id="tab-content">
+                <h3>{activeTab.title}</h3>
+                <p>{activeTab.description}</p>
+                <pre>
+                  <code>
+                    {activeTab.code}
+                  </code>
+                </pre>
+              </div>
+            </>
+          )}
         </section>
       </main>
     </div>
