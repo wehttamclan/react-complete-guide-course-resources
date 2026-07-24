@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { examples } from '../../data.js';
 import TabButton from '../TabButton.jsx';
+import Section from '../Section.jsx';
+import Tabs from '../Tabs.jsx'
 
 
 export default function Examples() {
@@ -38,21 +40,44 @@ export default function Examples() {
     console.log(activeTab); // This runs before the state is updated and App is re-rendered.
   }
 
+  let tabButtons = (
+    <>
+      <TabButton
+        key={examples.components.id}
+        onSelect={() => handleSelect(examples.components)}
+        isActive={activeTab === examples.components}
+      >
+        {examples.components.title}
+      </TabButton>
+      <TabButton
+        key={examples.jsx.id}
+        onSelect={() => handleSelect(examples.jsx)}
+        isActive={activeTab === examples.jsx}
+      >
+        {examples.jsx.title}
+      </TabButton>
+      <TabButton
+        key={examples.props.id}
+        onSelect={() => handleSelect(examples.props)}
+        isActive={activeTab === examples.props}
+      >
+        {examples.props.title}
+      </TabButton>
+      <TabButton
+        key={examples.state.id}
+        onSelect={() => handleSelect(examples.state)}
+        isActive={activeTab === examples.state}
+      >
+        {examples.state.title}
+      </TabButton>
+    </>
+  )
+
   return (
-    <section id="examples">
-      <h2>Examples</h2>
-      <menu>
-        {Object.values(examples).map((example) => (
-          <TabButton
-            key={example.id}
-            onSelect={() => handleSelect(example)}
-            isActive={activeTab === example}
-          >
-            {example.title}
-          </TabButton>
-        ))}
-      </menu>
-      {tabContent}
-    </section>
+    <Section id="examples" title="Examples">
+      <Tabs buttons={tabButtons}>
+        {tabContent}
+      </Tabs>
+    </Section>
   )
 }
