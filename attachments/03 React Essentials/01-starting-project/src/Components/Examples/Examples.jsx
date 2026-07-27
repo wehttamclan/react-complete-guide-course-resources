@@ -75,7 +75,8 @@ export default function Examples() {
 
   return (
     <Section id="examples" title="Examples">
-      <Tabs buttons={tabButtons}>
+      <Tabs ButtonsContainer="menu"
+        buttons={tabButtons}>
         {tabContent}
       </Tabs>
     </Section>

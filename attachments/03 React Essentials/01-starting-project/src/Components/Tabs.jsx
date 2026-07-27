@@ -1,9 +1,10 @@
-export default function Tabs({ buttons, children }) {
+export default function Tabs({ buttons, children, ButtonsContainer = 'menu' }) {
+  
   return (
     <>
-      <menu>
+      <ButtonsContainer>
         {buttons}
-      </menu>
+      </ButtonsContainer>
       {children}
     </>
   )
