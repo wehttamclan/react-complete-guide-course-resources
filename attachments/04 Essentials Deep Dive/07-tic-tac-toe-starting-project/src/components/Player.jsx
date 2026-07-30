@@ -28,7 +28,7 @@ export default function Player({ name, symbol }) {
   if (isEditing) {
     playerNameElement = (
       // Two way binding - when the input value changes, update the playerName state
-      <input type="text" required value={playerName} onChange={handleChange} />
+      <input id="player-name-field" type="text" required value={playerName} onChange={handleChange} />
     );
   }
 
