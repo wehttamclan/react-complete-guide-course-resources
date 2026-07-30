@@ -1,5 +1,5 @@
 export default function GameOver({ winner, onPlayAgain }) {
-  let winnerElement = <p>Player {winner} wins!</p>
+  let winnerElement = <p>{winner} wins!</p>
 
   if (!winner) {
     winnerElement = <p>It's a tie!</p>

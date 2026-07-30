@@ -24,13 +24,17 @@ function deriveActivePlayer(gameLog) {
 
 
 function App() {
+  const [players, setPlayers] = useState({
+    X: 'Player 1',
+    O: 'Player 2'
+  });
   const [gameLog, setGameLog] = useState([]);
 
   let activePlayer = deriveActivePlayer(gameLog);
 
   // DO NOT update the initialGameBoard directly. Update them in an immutable way. Create a deep copy, because React schedules updates asynchronously.
   let gameBoard = initialGameBoard.map((row) => [...row]);
-  
+
   // DO - Use derived state - try to manage a least state as possible and derive it from other state or props
   gameLog.forEach((turn) => {
     const { square, player } = turn;
@@ -49,7 +53,7 @@ function App() {
     const isWinner = firstSquare && firstSquare === secondSquare && firstSquare === thirdSquare;
 
     if (isWinner) {
-      winner = gameLog[0]?.player;
+      winner = players[firstSquare];
     }
   }
 
@@ -74,12 +78,21 @@ function App() {
     activePlayer = 'X';
   }
 
+  function handleSetPlayerName(symbol, newName) {
+    setPlayers((currentPlayers) => {
+      return {
+        ...currentPlayers,
+        [symbol]: newName
+      };
+    });
+  }
+
   return (
     <main>
       <div id="game-container">
         <ol id="players" className="highlight-player">
-          <Player name="Player 1" symbol="X" isActive={activePlayer === 'X'} />
-          <Player name="Player 2" symbol="O" isActive={activePlayer === 'O'} />
+          <Player name="Player 1" symbol="X" isActive={activePlayer === 'X'} onChangeName={handleSetPlayerName} />
+          <Player name="Player 2" symbol="O" isActive={activePlayer === 'O'} onChangeName={handleSetPlayerName} />
         </ol>
         {(winner || isDraw) && <GameOver winner={winner} onPlayAgain={handlePlayAgain} />}
         <GameBoard

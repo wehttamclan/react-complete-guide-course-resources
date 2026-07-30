@@ -1,11 +1,10 @@
 import { useState } from "react";
 
-export default function Player({ name, symbol, isActive }) {
+export default function Player({ name, symbol, isActive, onChangeName }) {
   // Click the edit button to change the player's name or symbol
   // Change the span elements to input fields when the edit button is clicked
   const [isEditing, setIsEditing] = useState(false);
   const [playerName, setPlayerName] = useState(name);
-  const [playerSymbol, setPlayerSymbol] = useState(symbol);
 
   const handleEditClick = () => {
     // DO NOT update state by directly referring to state variable.
@@ -15,6 +14,9 @@ export default function Player({ name, symbol, isActive }) {
 
     // Passing a function to setIsEditing will use the proper value during its scheduled execution.
     setIsEditing((prevIsEditing) => !prevIsEditing);
+    if (isEditing) {
+      onChangeName(symbol, playerName);
+    }
   };
 
   const handleChange = (e) => {
@@ -41,7 +43,7 @@ export default function Player({ name, symbol, isActive }) {
     <li className={isActive ? 'active' : undefined}>
       <span className="player">
         {playerNameElement}
-        <span className="player-symbol">{playerSymbol}</span>
+        <span className="player-symbol">{symbol}</span>
       </span>
       <button onClick={handleEditClick}>{isEditing ? 'Save' : 'Edit'}</button>
 
