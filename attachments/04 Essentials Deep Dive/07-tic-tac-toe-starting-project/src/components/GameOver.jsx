@@ -1,4 +1,4 @@
-export default function GameOver({ winner }) {
+export default function GameOver({ winner, onPlayAgain }) {
   let winnerElement = <p>Player {winner} wins!</p>
 
   if (!winner) {
@@ -10,7 +10,7 @@ export default function GameOver({ winner }) {
       <h2>Game Over!</h2>
       <p>
         {winnerElement}
-        <button>Play Again</button>
+        <button onClick={(onPlayAgain)}>Play Again</button>
       </p>
     </div>
   )
