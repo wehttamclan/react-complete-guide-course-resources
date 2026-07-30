@@ -7,8 +7,7 @@ const initialGameBoard = [
 ];
 
 
-export default function GameBoard() {
-  const [playerTurn, setPlayerTurn] = useState('X');
+export default function GameBoard({ onSelectSquare, playerTurn }) {
   const [gameBoard, setGameBoard] = useState(initialGameBoard);
 
   function handleCellClick(rowIndex, colIndex) {
@@ -21,7 +20,8 @@ export default function GameBoard() {
       newGameBoard[rowIndex][colIndex] = playerTurn;
       return newGameBoard;
     });
-    setPlayerTurn((currentPlayer) => (currentPlayer === 'X' ? 'O' : 'X'));
+
+    onSelectSquare();
   }
 
   return (

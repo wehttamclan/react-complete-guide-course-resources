@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Player({ name, symbol }) {
+export default function Player({ name, symbol, isActive }) {
   // Click the edit button to change the player's name or symbol
   // Change the span elements to input fields when the edit button is clicked
   const [isEditing, setIsEditing] = useState(false);
@@ -38,7 +38,7 @@ export default function Player({ name, symbol }) {
 
 
   return (
-    <li>
+    <li className={isActive ? 'active' : undefined}>
       <span className="player">
         {playerNameElement}
         <span className="player-symbol">{playerSymbol}</span>
