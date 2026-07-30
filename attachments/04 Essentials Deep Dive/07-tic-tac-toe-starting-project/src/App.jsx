@@ -2,6 +2,14 @@ import { useState } from "react";
 import Player from './components/Player.jsx';
 import GameBoard from './components/GameBoard.jsx';
 import Log from './components/Log.jsx'
+import { WINNING_COMBINATIONS } from "./winning-combinations.js";
+
+const initialGameBoard = [
+  [null, null, null],
+  [null, null, null],
+  [null, null, null]
+];
+
 
 function deriveActivePlayer(gameLog) {
   let currentPlayer = 'X';
@@ -13,19 +21,45 @@ function deriveActivePlayer(gameLog) {
   return currentPlayer;
 }
 
+
 function App() {
   const [gameLog, setGameLog] = useState([]);
-  // const [activePlayer, setActivePlayer] = useState('X');
 
   let activePlayer = deriveActivePlayer(gameLog);
 
+  // DO - Use derived state - try to manage a least state as possible and derive it from other state or props
+  let gameBoard = initialGameBoard;
+
+  gameLog.forEach((turn) => {
+    const { square, player } = turn;
+    const { row, col } = square;
+    gameBoard[row][col] = player;
+  });
+
+  let winner;
+
+  for (const combination of WINNING_COMBINATIONS) {
+    const [first, second, third] = combination;
+
+    const firstSquare = gameBoard[first.row][first.column];
+    const secondSquare = gameBoard[second.row][second.column];
+    const thirdSquare = gameBoard[third.row][third.column];
+    const isWinner = firstSquare && firstSquare === secondSquare && firstSquare === thirdSquare;
+
+    if (isWinner) {
+      winner = gameLog[0]?.player;
+    }
+  }
+
   function handleSelectSquare(rowIndex, colIndex) {
-    // setActivePlayer((currentPlayer) => (currentPlayer === 'X' ? 'O' : 'X'));
     setGameLog((currentLog) => {
       let currentPlayer = deriveActivePlayer(currentLog);
 
       return [
-        { square: { row: rowIndex, col: colIndex }, player: currentPlayer },
+        {
+          square: { row: rowIndex, col: colIndex },
+          player: currentPlayer
+        },
         ...currentLog
       ];
     });
@@ -38,9 +72,10 @@ function App() {
           <Player name="Player 1" symbol="X" isActive={activePlayer === 'X'} />
           <Player name="Player 2" symbol="O" isActive={activePlayer === 'O'} />
         </ol>
+        {winner && <p>Player {winner} wins!</p>}
         <GameBoard
           onSelectSquare={handleSelectSquare}
-          turns={gameLog}
+          board={gameBoard}
         />
       </div>
 
