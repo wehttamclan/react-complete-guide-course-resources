@@ -7,22 +7,31 @@ const initialGameBoard = [
 ];
 
 
-export default function GameBoard({ onSelectSquare, playerTurn }) {
-  const [gameBoard, setGameBoard] = useState(initialGameBoard);
+export default function GameBoard({ onSelectSquare, turns }) {
+  // DO - Use derived state - try to manage a least state as possible and derive it from other state or props
+  let gameBoard = initialGameBoard;
 
-  function handleCellClick(rowIndex, colIndex) {
-    setGameBoard((currentGameBoard) => {
-      if (currentGameBoard[rowIndex][colIndex]) {
-        return currentGameBoard;
-      }
-      // DO NOT update the initialGameBoard directly. Update them in an immutable way. Create a deep copy, because React schedules updates asynchronously.
-      const newGameBoard = [...currentGameBoard.map((row) => [...row])];
-      newGameBoard[rowIndex][colIndex] = playerTurn;
-      return newGameBoard;
-    });
+  turns.forEach((turn) => {
+    const { square, player } = turn;
+    const { row, col } = square;
+    gameBoard[row][col] = player;
+  });
 
-    onSelectSquare();
-  }
+  // const [gameBoard, setGameBoard] = useState(initialGameBoard);
+
+  // function handleCellClick(rowIndex, colIndex) {
+  //   setGameBoard((currentGameBoard) => {
+  //     if (currentGameBoard[rowIndex][colIndex]) {
+  //       return currentGameBoard;
+  //     }
+  //     // DO NOT update the initialGameBoard directly. Update them in an immutable way. Create a deep copy, because React schedules updates asynchronously.
+  //     const newGameBoard = [...currentGameBoard.map((row) => [...row])];
+  //     newGameBoard[rowIndex][colIndex] = playerTurn;
+  //     return newGameBoard;
+  //   });
+
+  //   onSelectSquare();
+  // }
 
   return (
     <ol id="game-board">
@@ -31,7 +40,7 @@ export default function GameBoard({ onSelectSquare, playerTurn }) {
           <ol>
             {row.map((playerSymbol, colIndex) => (
               <li key={colIndex}>
-                <button onClick={() => handleCellClick(rowIndex, colIndex)}>
+                <button onClick={() => onSelectSquare(rowIndex, colIndex)}>
                   {playerSymbol}
                 </button>
               </li>
