@@ -3,6 +3,7 @@ import Player from './components/Player.jsx';
 import GameBoard from './components/GameBoard.jsx';
 import Log from './components/Log.jsx'
 import { WINNING_COMBINATIONS } from "./winning-combinations.js";
+import GameOver from './components/GameOver.jsx'
 
 const initialGameBoard = [
   [null, null, null],
@@ -51,6 +52,8 @@ function App() {
     }
   }
 
+  const isDraw = !winner && gameLog.length === 9;
+
   function handleSelectSquare(rowIndex, colIndex) {
     setGameLog((currentLog) => {
       let currentPlayer = deriveActivePlayer(currentLog);
@@ -72,7 +75,7 @@ function App() {
           <Player name="Player 1" symbol="X" isActive={activePlayer === 'X'} />
           <Player name="Player 2" symbol="O" isActive={activePlayer === 'O'} />
         </ol>
-        {winner && <p>Player {winner} wins!</p>}
+        {(winner || isDraw) && <GameOver winner={winner} />}
         <GameBoard
           onSelectSquare={handleSelectSquare}
           board={gameBoard}
