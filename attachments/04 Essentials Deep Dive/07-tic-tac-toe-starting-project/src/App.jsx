@@ -5,7 +5,12 @@ import Log from './components/Log.jsx'
 import { WINNING_COMBINATIONS } from "./winning-combinations.js";
 import GameOver from './components/GameOver.jsx'
 
-const initialGameBoard = [
+const PLAYERS = {
+  X: 'Player 1',
+  O: 'Player 2'
+};
+
+const INITIAL_GAME_BOARD = [
   [null, null, null],
   [null, null, null],
   [null, null, null]
@@ -22,28 +27,8 @@ function deriveActivePlayer(gameLog) {
   return currentPlayer;
 }
 
-
-function App() {
-  const [players, setPlayers] = useState({
-    X: 'Player 1',
-    O: 'Player 2'
-  });
-  const [gameLog, setGameLog] = useState([]);
-
-  let activePlayer = deriveActivePlayer(gameLog);
-
-  // DO NOT update the initialGameBoard directly. Update them in an immutable way. Create a deep copy, because React schedules updates asynchronously.
-  let gameBoard = initialGameBoard.map((row) => [...row]);
-
-  // DO - Use derived state - try to manage a least state as possible and derive it from other state or props
-  gameLog.forEach((turn) => {
-    const { square, player } = turn;
-    const { row, col } = square;
-    gameBoard[row][col] = player;
-  });
-
+function checkGameWinner(gameBoard, players) {
   let winner;
-
   for (const combination of WINNING_COMBINATIONS) {
     const [first, second, third] = combination;
 
@@ -56,7 +41,31 @@ function App() {
       winner = players[firstSquare];
     }
   }
+  return winner;
+}
 
+function deriveGameBoard(gameLog) {
+  // DO NOT update the INITIAL_GAME_BOARD directly. Update them in an immutable way. Create a deep copy, because React schedules updates asynchronously.
+  let gameBoard = INITIAL_GAME_BOARD.map((row) => [...row]);
+
+  // DO - Use derived state - try to manage a least state as possible and derive it from other state or props
+  gameLog.forEach((turn) => {
+    const { square, player } = turn;
+    const { row, col } = square;
+    gameBoard[row][col] = player;
+  });
+  return gameBoard;
+}
+
+function App() {
+  const [players, setPlayers] = useState(PLAYERS);
+  const [gameLog, setGameLog] = useState([]);
+
+  let activePlayer = deriveActivePlayer(gameLog);
+
+  // DO NOT update the INITIAL_GAME_BOARD directly. Update them in an immutable way. Create a deep copy, because React schedules updates asynchronously.
+  const gameBoard = deriveGameBoard(gameLog);
+  const winner = checkGameWinner(gameBoard, players);
   const isDraw = !winner && gameLog.length === 9;
 
   function handleSelectSquare(rowIndex, colIndex) {
@@ -91,8 +100,8 @@ function App() {
     <main>
       <div id="game-container">
         <ol id="players" className="highlight-player">
-          <Player name="Player 1" symbol="X" isActive={activePlayer === 'X'} onChangeName={handleSetPlayerName} />
-          <Player name="Player 2" symbol="O" isActive={activePlayer === 'O'} onChangeName={handleSetPlayerName} />
+          <Player name={players.X} symbol="X" isActive={activePlayer === 'X'} onChangeName={handleSetPlayerName} />
+          <Player name={players.O} symbol="O" isActive={activePlayer === 'O'} onChangeName={handleSetPlayerName} />
         </ol>
         {(winner || isDraw) && <GameOver winner={winner} onPlayAgain={handlePlayAgain} />}
         <GameBoard

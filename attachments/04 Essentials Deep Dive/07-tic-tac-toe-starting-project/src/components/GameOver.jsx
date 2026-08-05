@@ -1,16 +1,16 @@
 export default function GameOver({ winner, onPlayAgain }) {
-  let winnerElement = <p>{winner} wins!</p>
+  let winnerMessage = `${winner} wins!`
 
   if (!winner) {
-    winnerElement = <p>It's a tie!</p>
+    winnerMessage = "It's a tie!"
   }
 
   return (
     <div id="game-over">
       <h2>Game Over!</h2>
       <p>
-        {winnerElement}
-        <button onClick={(onPlayAgain)}>Play Again</button>
+        {winnerMessage}
+        <button onClick={onPlayAgain}>Play Again</button>
       </p>
     </div>
   )
