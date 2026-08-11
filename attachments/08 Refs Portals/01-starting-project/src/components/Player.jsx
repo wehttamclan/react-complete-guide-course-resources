@@ -1,23 +1,22 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 
 export default function Player() {
-  const [playerName, setPlayerName] = useState('');
+  // DO NOT use (or limit the use of) refs to the extent you are manipulating the dom directly. React is a tool that does that for you.
+  const inputPlayerName = useRef(null);
+  
   const [outputName, setOutputName] = useState('unknown entity');
 
-  function handleNameChange(event) {
-    setPlayerName(event.target.value);
-  };
-
   function handleClick() {
-    setOutputName(playerName);
+    // ref's current property has access to all the methods and properties of the built-in, native HTML element (i.e. input's "value")
+    setOutputName(inputPlayerName.current.value);
   }
 
   return (
     <section id="player">
       <h2>Welcome {outputName}</h2>
       <p>
-        <input value={playerName} onChange={handleNameChange} type="text" />
+        <input ref={inputPlayerName} type="text"/>
         <button onClick={handleClick}>Set Name</button>
       </p>
     </section>
