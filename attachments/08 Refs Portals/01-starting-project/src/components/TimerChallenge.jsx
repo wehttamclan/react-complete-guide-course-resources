@@ -20,7 +20,7 @@ export default function TimerChallenge({ title, targetTime }) {
         timerRef.current = setTimeout(() => {
             setTimerExpired(true);
             setTimerStarted(false);
-            modalRef.current.showModal();
+            modalRef.current.open();
         }, targetTime * 1000);
 
         setTimerStarted(true);
@@ -30,7 +30,7 @@ export default function TimerChallenge({ title, targetTime }) {
         clearTimeout(timerRef.current);
         setTimerStarted(false);
         setTimerExpired(false);
-        modalRef.current.showModal();
+        modalRef.current.open();
     }
 
     function handleReset() {
