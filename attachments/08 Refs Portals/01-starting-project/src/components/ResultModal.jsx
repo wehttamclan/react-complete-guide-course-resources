@@ -1,8 +1,11 @@
 import { useImperativeHandle, useRef } from "react";
 
-export default function ResultModal({ result, targetTime, timeDiff, onReset, ref }) {
+export default function ResultModal({ targetTime, remainingTimeMs, onReset, ref }) {
     const dialogRef = useRef();
-
+    const formattedRemainingTime = (remainingTimeMs / 1000).toFixed(2);
+    const playerLost = remainingTimeMs <= 0;
+    const playerScore = Math.round(100 * (targetTime - (remainingTimeMs / 1000)) / targetTime);
+    
     useImperativeHandle(ref, () => {
         return {
             open() {
@@ -11,14 +14,18 @@ export default function ResultModal({ result, targetTime, timeDiff, onReset, ref
         }
     });
 
+
     return (
-        <dialog className="result-modal" ref={dialogRef}>
-            <h2>{result}</h2>
+        <dialog className="result-modal" ref={dialogRef} onClose={onReset}>
+            {playerLost ? <h2>You Lost</h2> : <h2>Your score is {playerScore}</h2> }
             <progress></progress>
             <p>The target time was <strong>{targetTime} seconds</strong>!</p>
-            <p>You stopped the time with <strong>{timeDiff} seconds left</strong>!</p>
+            { playerLost 
+                ? <p>You ran out of time, sorry!</p>
+                : <p>You stopped the time with <strong>{formattedRemainingTime} seconds left</strong>!</p>
+            }
             <form action="">
-                <button>OK BUTTON</button>
+                <button onClick={onReset}>OK BUTTON</button>
             </form>
         </dialog>
     )
