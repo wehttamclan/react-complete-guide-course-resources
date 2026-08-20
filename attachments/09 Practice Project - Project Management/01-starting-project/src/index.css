@@ -1,3 +1,59 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  min-height: 100vh;
+  margin: 0; /* Removes default browser spacing */
+}
+
+.grid {
+  display: flex;
+  gap: 2rem;
+}
+
+.sidebar {
+  background-color: black;
+  color: white;
+  padding: 20px;
+  border-top-right-radius: 25px;
+
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 15px;
+  align-content: start;
+}
+
+.sidebar h2 {
+  margin: 0 0 20px 0;
+}
+
+.main-content {
+  background-color: beige;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.project-form {
+  display: flex;
+  flex-direction: column;
+  align-content: space-between;
+  width: 35rem;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.input-fields {
+  display: flex;
+  flex-direction: column;
+  align-content: space-between;
+}
+
+.input-fields input, textarea {
+  flex-grow: 1;
+}
