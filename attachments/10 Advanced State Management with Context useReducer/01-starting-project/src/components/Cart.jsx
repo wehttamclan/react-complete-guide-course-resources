@@ -1,8 +1,8 @@
 import { useContext } from 'react';
 import { CartContext } from '../store/shopping-cart-context.jsx';
 
-export default function Cart({ onUpdateItemQuantity }) {
-  const { items } = useContext(CartContext); // Object destructuring.
+export default function Cart() {
+  const { items, onUpdateItemQuantity } = useContext(CartContext); // Object destructuring.
 
   const totalPrice = items.reduce(
     (acc, item) => acc + item.price * item.quantity,
